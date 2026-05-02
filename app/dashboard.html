@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../services/app.js"></script>
+<script src="../services/authService.js"></script>
+</head>
+
+<body>
+
+<script>
+$(document).ready(function(){
+
+    requireAuth();
+
+    AuthService.getProfile().done(function(res){
+        const user = res.data?.user || res.data || res;
+
+        const role = (user.role || '').toString().toLowerCase();
+
+        if(role.includes('admin')){
+            window.location.href = 'admin/dashboard.html';
+        } else {
+            window.location.href = 'member/dashboard.html';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

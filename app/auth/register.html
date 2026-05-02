@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../../services/app.js"></script>
+<script src="../../services/authService.js"></script>
+</head>
+
+<body>
+
+<div class="form-container">
+    <div class="form-card">
+
+        <h2 style="text-align:center;">Register</h2>
+
+        <form id="form">
+            <input id="name" placeholder="Nama" autocomplete="name" required>
+            <input id="email" placeholder="Email" autocomplete="email" required>
+            <input id="password" type="password" placeholder="Password" autocomplete="new-password" required>
+            <input id="phone" placeholder="No HP" autocomplete="tel" required>
+            <input id="address" placeholder="Alamat" autocomplete="street-address" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p style="text-align:center; margin-top:10px;">
+            Sudah punya akun?
+            <a href="login.html">Login</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+$('#form').submit(function(e){
+    e.preventDefault();
+
+    const data = {
+        name: $('#name').val(),
+        email: $('#email').val(),
+        password: $('#password').val(),
+        phone: $('#phone').val(),
+        address: $('#address').val()
+    };
+
+    AuthService.register(data)
+    .done(()=>{
+        alert('Register berhasil');
+        window.location.href = 'login.html';
+    })
+    .fail(()=>alert('Register gagal'));
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard Admin</title>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../../services/app.js"></script>
+<script src="../../services/authService.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <a href="dashboard.html">Library Admin</a>
+    </div>
+
+    <div class="menu" style="display:flex; gap:20px; align-items:center;">
+        <a href="buku.html" class="active">Buku</a>
+        <a href="peminjaman.html">Peminjaman</a>
+        <a href="denda.html">Denda</a>
+
+        <span id="name"></span>
+        <button onclick="AuthService.logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="card">
+    <h2>Dashboard Admin</h2>
+    <p>Selamat datang 👋</p>
+</div>
+
+</div>
+
+<script>
+$(document).ready(function(){
+
+    requireAuth();
+
+    AuthService.getProfile().done(function(res){
+        const user = res.data?.user || res.data || res;
+
+        const role = (user.role || '').toLowerCase();
+
+        if(!role.includes('admin')){
+            alert("Akses ditolak!");
+            AuthService.logout();
+        }
+
+        $('#name').text(user.name);
+    });
+
+});
+</script>
+
+</body>
+</html>

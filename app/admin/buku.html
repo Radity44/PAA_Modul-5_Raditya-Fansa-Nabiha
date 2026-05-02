@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kelola Buku</title>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../../services/app.js"></script>
+<script src="../../services/authService.js"></script>
+<script src="../../services/bookService.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <a href="dashboard.html">Library Admin</a>
+    </div>
+
+    <div class="menu" style="display:flex; gap:20px; align-items:center;">
+        <a href="buku.html" class="active">Buku</a>
+        <a href="peminjaman.html">Peminjaman</a>
+        <a href="denda.html">Denda</a>
+
+        <span id="name"></span>
+        <button onclick="AuthService.logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- BACK -->
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<div class="card">
+    <h2>Kelola Buku</h2>
+
+    <!-- TOMBOL TAMBAH -->
+    <button class="btn-primary" onclick="window.location.href='tambah_buku.html'">
+    + Tambah Buku
+</button>
+</div>
+
+<!-- GRID BUKU -->
+<div class="book-grid" id="books"></div>
+
+</div>
+
+<script>
+$(document).ready(function(){
+
+    requireAuth();
+
+    AuthService.getProfile().done(function(res){
+        const user = res.data?.user || res.data || res;
+
+        $('#name').text(user.name);
+    });
+
+    loadBooks();
+});
+
+
+function loadBooks(){
+    BookService.getBooks().done(function(res){
+
+        const books = res.data?.books || res.data || [];
+
+        const container = $('#books').empty();
+
+        if(books.length === 0){
+            container.append('<div class="card">Tidak ada buku</div>');
+            return;
+        }
+
+        books.forEach(b=>{
+
+            const img = b.coverImage && b.coverImage.trim() !== ''
+                ? b.coverImage
+                : 'https://via.placeholder.com/200';
+
+            container.append(`
+                <div class="book-card">
+                    <img src="${img}" onerror="this.src='https://via.placeholder.com/200'">
+
+                    <div class="content">
+                        <b>${b.title}</b><br>
+                        ${b.author}<br>
+                        Stok: ${b.availableCopies}
+
+                        <button onclick="hapus('${b._id}')">Hapus</button>
+                    </div>
+                </div>
+            `);
+        });
+
+    });
+}
+
+
+function hapus(id){
+    if(confirm('Hapus buku?')){
+        BookService.deleteBook(id).done(()=>{
+            loadBooks();
+        });
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tambah Buku</title>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../../services/app.js"></script>
+<script src="../../services/authService.js"></script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <a href="dashboard.html">Library Admin</a>
+    </div>
+
+    <div class="menu" style="display:flex; gap:20px;">
+        <a href="buku.html">Buku</a>
+        <button onclick="AuthService.logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<div class="card form-wrapper">
+    <h2>Tambah Buku</h2>
+
+    <form id="form">
+
+        <div class="form-group">
+            <label>Judul</label>
+            <input id="title" required>
+        </div>
+
+        <div class="form-group">
+            <label>Author</label>
+            <input id="author" required>
+        </div>
+
+        <div class="form-group">
+            <label>ISBN</label>
+            <input id="isbn" required>
+        </div>
+
+        <div class="form-group">
+            <label>Publisher</label>
+            <input id="publisher">
+        </div>
+
+        <div class="form-group">
+            <label>Tahun</label>
+            <input type="number" id="year">
+        </div>
+
+        <div class="form-group">
+            <label>Kategori</label>
+            <select id="category">
+                <option value="fiksi">Fiksi</option>
+                <option value="nonfiksi">Nonfiksi</option>
+                <option value="sains">Sains</option>
+                <option value="teknologi">Teknologi</option>
+                <option value="sejarah">Sejarah</option>
+                <option value="biografi">Biografi</option>
+                <option value="agama">Agama</option>
+                <option value="anak">Anak</option>
+                <option value="komik">Komik</option>
+                <option value="lainnya">Lainnya</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah Buku</label>
+            <input type="number" id="total">
+        </div>
+
+        <div class="form-group">
+            <label>Lokasi</label>
+            <input id="location">
+        </div>
+
+        <div class="form-group">
+            <label>Deskripsi</label>
+            <textarea id="description"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Halaman</label>
+            <input type="number" id="pages">
+        </div>
+
+        <div class="form-group">
+            <label>Cover Image URL</label>
+            <input id="cover">
+        </div>
+
+        <button class="btn-primary" type="submit">Simpan Buku</button>
+
+    </form>
+</div>
+
+</div>
+
+<script>
+$('#form').submit(function(e){
+    e.preventDefault();
+
+    const data = {
+        title: $('#title').val(),
+        author: $('#author').val(),
+        isbn: $('#isbn').val(),
+        publisher: $('#publisher').val(),
+        publishYear: parseInt($('#year').val()),
+        category: $('#category').val(),
+        description: $('#description').val(),
+        pages: parseInt($('#pages').val()),
+        totalCopies: parseInt($('#total').val()),
+        location: $('#location').val(),
+        coverImage: $('#cover').val()
+    };
+
+    $.ajax({
+        url: API_URL + 'books',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(data)
+    }).done(()=>{
+        alert('Buku berhasil ditambahkan');
+        window.location.href = 'buku.html';
+    }).fail(()=>{
+        alert('Gagal menambahkan buku');
+    });
+});
+</script>
+
+</body>
+</html>

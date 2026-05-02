@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Member</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../../services/app.js"></script>
+<script src="../../services/bookService.js"></script>
+</head>
+
+<body>
+
+<div class="navbar">
+<a href="dashboard.html">Library Member</a>
+<button onclick="AuthService.logout()">Logout</button>
+</div>
+
+<div class="container">
+<div class="book-grid" id="books"></div>
+</div>
+
+<script>
+BookService.getBooks().done(res=>{
+const books = res.data?.books || [];
+
+books.forEach(b=>{
+$('#books').append(`
+<div class="book-card">
+<img src="${b.coverImage || 'https://via.placeholder.com/200'}">
+<div class="content">
+<b>${b.title}</b>
+<button onclick="pinjam('${b._id}')">Pinjam</button>
+</div>
+</div>
+`);
+});
+});
+
+function pinjam(id){
+$.ajax({
+url: API_URL + 'loans',
+method: 'POST',
+contentType:'application/json',
+data: JSON.stringify({bookId:id})
+}).done(()=>alert('Berhasil'));
+}
+</script>
+
+</body>
+</html>

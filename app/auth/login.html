@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<link rel="stylesheet" href="../../assets/style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="../../services/app.js"></script>
+<script src="../../services/authService.js"></script>
+</head>
+
+<body>
+
+<div class="form-container">
+    <div class="form-card">
+
+        <h2 style="text-align:center;">Login</h2>
+
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email" autocomplete="email" required>
+            <input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p style="text-align:center; margin-top:10px;">
+            Belum punya akun?
+            <a href="register.html">Register</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+$('#loginForm').submit(function(e){
+    e.preventDefault();
+
+    AuthService.login($('#email').val(), $('#password').val())
+    .done(function(res){
+        const token = res.accessToken || res.data?.accessToken;
+        localStorage.setItem('accessToken', token);
+
+        window.location.href = '../dashboard.html';
+    })
+    .fail(()=>alert('Login gagal'));
+});
+</script>
+
+</body>
+</html>
